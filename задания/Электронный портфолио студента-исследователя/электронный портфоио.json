@@ -1,0 +1,149 @@
+{
+  "project": "Электронный портфолио студента-исследователя",
+  "version": "1.0.0",
+  "author": "Исследователь",
+  "description": "Кроссплатформенное desktop-приложение для ведения персонального портфолио студента-исследователя",
+  "database": {
+    "name": "research_portfolio",
+    "host": "localhost",
+    "user": "postgres",
+    "password": "postgres",
+    "port": 5432
+  },
+  "directories": {
+    "portfolio_md": "portfolio_md",
+    "reports": "reports"
+  },
+  "entry_types": [
+    "Публикация",
+    "Конференция",
+    "Грант",
+    "Преподавание",
+    "Достижение"
+  ],
+  "activity_types": [
+    "CREATE",
+    "UPDATE",
+    "VIEW"
+  ],
+  "report_formats": [
+    "Excel",
+    "Word"
+  ],
+  "default_settings": {
+    "window_width": 1200,
+    "window_height": 800,
+    "treeview_height": 15,
+    "text_editor_width": 60,
+    "text_editor_height": 20,
+    "font_family": "Times New Roman",
+    "font_size": 12,
+    "line_spacing": 1.5
+  },
+  "dependencies": {
+    "python": "3.8+",
+    "packages": [
+      "psycopg2-binary",
+      "openpyxl",
+      "python-docx",
+      "matplotlib",
+      "markdown"
+    ]
+  },
+  "features": {
+    "database_operations": true,
+    "markdown_editing": true,
+    "coauthor_management": true,
+    "activity_logging": true,
+    "excel_export": true,
+    "word_export": true,
+    "analytics_report": true,
+    "chart_generation": true,
+    "cross_platform": true
+  },
+  "tables": [
+    {
+      "name": "entries",
+      "columns": [
+        "id SERIAL PRIMARY KEY",
+        "title VARCHAR(255) NOT NULL",
+        "entry_type VARCHAR(50) NOT NULL",
+        "file_path VARCHAR(500) UNIQUE NOT NULL",
+        "year INTEGER NOT NULL",
+        "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+        "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+      ]
+    },
+    {
+      "name": "coauthors",
+      "columns": [
+        "id SERIAL PRIMARY KEY",
+        "name VARCHAR(255) NOT NULL UNIQUE"
+      ]
+    },
+    {
+      "name": "entry_coauthors",
+      "columns": [
+        "entry_id INTEGER REFERENCES entries(id) ON DELETE CASCADE",
+        "coauthor_id INTEGER REFERENCES coauthors(id) ON DELETE CASCADE",
+        "PRIMARY KEY (entry_id, coauthor_id)"
+      ]
+    },
+    {
+      "name": "activity_log",
+      "columns": [
+        "id SERIAL PRIMARY KEY",
+        "entry_id INTEGER REFERENCES entries(id) ON DELETE CASCADE",
+        "event_type VARCHAR(10) NOT NULL",
+        "event_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+      ]
+    }
+  ],
+  "gui_components": [
+    "Панель управления с полями ввода",
+    "Список записей (Treeview)",
+    "Область редактирования Markdown",
+    "Панель соавторов",
+    "Вкладка аналитики"
+  ],
+  "export_templates": {
+    "excel": {
+      "sheets": ["Статистика", "Графики"],
+      "charts": ["BarChart - Записи по годам"],
+      "images": ["chart.png"]
+    },
+    "word": {
+      "sections": ["Титульный лист", "Ключевые показатели", "Визуализация данных", "Последние записи"],
+      "formatting": {
+        "font": "Times New Roman",
+        "size": 12,
+        "alignment": "center",
+        "line_spacing": 1.5
+      }
+    }
+  },
+  "usage_scenarios": [
+    "Создание записи портфолио",
+    "Редактирование описания в Markdown",
+    "Добавление соавторов",
+    "Просмотр истории активности",
+    "Экспорт отдельной записи",
+    "Формирование комплексного отчёта"
+  ],
+  "requirements": {
+    "functional": [
+      "Структурированное хранение данных",
+      "Автоматический учёт активности",
+      "Визуализация карьерного роста",
+      "Генерация профессиональных отчётов"
+    ],
+    "technical": [
+      "Кроссплатформенность (Windows/Linux)",
+      "Работа с PostgreSQL через pgAdmin",
+      "Хранение описаний в Markdown",
+      "Генерация Excel и Word документов",
+      "Параметризованные SQL-запросы",
+      "Обработка ошибок"
+    ]
+  }
+}
